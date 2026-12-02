@@ -1,0 +1,770 @@
+[
+    {
+        "id": "9c518b403ed3d34d",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "flow_smart_pro",
+        "type": "tab",
+        "label": "Couche 4 - Smart City PRO",
+        "disabled": false,
+        "info": "Dashboard Smart City moderne (3 colonnes egales + onglet Historique MySQL)"
+    },
+    {
+        "id": "mqtt_srv",
+        "type": "mqtt-broker",
+        "name": "HiveMQ",
+        "broker": "broker.hivemq.com",
+        "port": "1883"
+    },
+    {
+        "id": "ui_t1",
+        "type": "ui_tab",
+        "name": "Smart Traffic UCA",
+        "icon": "dashboard",
+        "order": 1
+    },
+    {
+        "id": "grp_cap",
+        "type": "ui_group",
+        "name": "Capteurs Temps Reel",
+        "tab": "ui_t1",
+        "order": 1,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "grp_feux",
+        "type": "ui_group",
+        "name": "Etat des Feux & Historique",
+        "tab": "ui_t1",
+        "order": 2,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "grp_cmd",
+        "type": "ui_group",
+        "name": "Commandes d Urgence",
+        "tab": "ui_t1",
+        "order": 3,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "cfg_mqtt",
+        "type": "mqtt-broker",
+        "name": "Broker Smart Traffic",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "cfg_mysql",
+        "type": "MySQLdatabase",
+        "name": "MySQL smart_traffic",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "smart_traffic",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "tab_live",
+        "type": "ui_tab",
+        "name": "Supervision & Commandes",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "tab_hist",
+        "type": "ui_tab",
+        "name": "Historique & MySQL",
+        "icon": "show_chart",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "grp_map",
+        "type": "ui_group",
+        "name": "Carrefour en Temps Reel (N / E / S / W)",
+        "tab": "tab_live",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "grp_gauges",
+        "type": "ui_group",
+        "name": "Congestion, Meteo & Pollution",
+        "tab": "tab_live",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "grp_manual",
+        "type": "ui_group",
+        "name": "Mode Manuel (Priorite 1)",
+        "tab": "tab_live",
+        "order": 3,
+        "disp": true,
+        "width": "4",
+        "collapse": false
+    },
+    {
+        "id": "grp_emerg",
+        "type": "ui_group",
+        "name": "Mode Urgence (Priorite 2)",
+        "tab": "tab_live",
+        "order": 4,
+        "disp": true,
+        "width": "4",
+        "collapse": false
+    },
+    {
+        "id": "grp_auto",
+        "type": "ui_group",
+        "name": "Mode Automatique & Statut",
+        "tab": "tab_live",
+        "order": 5,
+        "disp": true,
+        "width": "4",
+        "collapse": false
+    },
+    {
+        "id": "grp_charts",
+        "type": "ui_group",
+        "name": "Courbes Temps Reel",
+        "tab": "tab_hist",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "grp_db_traf",
+        "type": "ui_group",
+        "name": "Archives MySQL : traffic_history",
+        "tab": "tab_hist",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "grp_db_logs",
+        "type": "ui_group",
+        "name": "Archives MySQL : decision_logs",
+        "tab": "tab_hist",
+        "order": 3,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "ui_base_clean",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-dark",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#097479",
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#0eb8c0",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#555555",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#eeeeee",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "dark"
+            }
+        },
+        "site": {
+            "name": "Smart City - Carrefour Intelligent IoT",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "st_pro_mqtt_cfg",
+        "type": "mqtt-broker",
+        "name": "Broker Smart Traffic PRO",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "st_pro_mysql_cfg",
+        "type": "MySQLdatabase",
+        "name": "MySQL smart_traffic PRO",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "smart_traffic",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "st_tab_live",
+        "type": "ui_tab",
+        "name": "Supervision & Commandes",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "st_tab_hist",
+        "type": "ui_tab",
+        "name": "Historique & MySQL",
+        "icon": "show_chart",
+        "order": 2,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "st_grp_map",
+        "type": "ui_group",
+        "name": "CARREFOUR TEMPS REEL",
+        "tab": "st_tab_live",
+        "order": 1,
+        "disp": true,
+        "width": "8",
+        "collapse": false
+    },
+    {
+        "id": "st_grp_kpi",
+        "type": "ui_group",
+        "name": "METRIQUES & ENVIRONNEMENT",
+        "tab": "st_tab_live",
+        "order": 2,
+        "disp": true,
+        "width": "8",
+        "collapse": false
+    },
+    {
+        "id": "st_grp_cmd",
+        "type": "ui_group",
+        "name": "CENTRE DE COMMANDES",
+        "tab": "st_tab_live",
+        "order": 3,
+        "disp": true,
+        "width": "8",
+        "collapse": false
+    },
+    {
+        "id": "st_grp_c1",
+        "type": "ui_group",
+        "name": "EVOLUTION DE LA CONGESTION",
+        "tab": "st_tab_hist",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "st_grp_c2",
+        "type": "ui_group",
+        "name": "HISTORIQUE ENVIRONNEMENT (DHT22)",
+        "tab": "st_tab_hist",
+        "order": 2,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "st_grp_db1",
+        "type": "ui_group",
+        "name": "ARCHIVES MYSQL : TRAFFIC_HISTORY",
+        "tab": "st_tab_hist",
+        "order": 3,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "st_grp_db2",
+        "type": "ui_group",
+        "name": "ARCHIVES MYSQL : DECISION_LOGS",
+        "tab": "st_tab_hist",
+        "order": 4,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "st_pro_css",
+        "type": "ui_template",
+        "z": "flow_smart_pro",
+        "group": "",
+        "name": "Theme Global Smart City CSS",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<style>\n  body,\n  .nr-dashboard-theme,\n  md-content {\n    background: #0b1120 !important;\n    font-family: 'Segoe UI', -apple-system, Roboto, sans-serif !important;\n  }\n\n  .nr-dashboard-theme md-toolbar {\n    background: linear-gradient(90deg, #0f172a 0%, #16243d 100%) !important;\n    border-bottom: 1px solid rgba(56, 189, 248, 0.28) !important;\n    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4) !important;\n  }\n\n  .nr-dashboard-theme md-toolbar .md-toolbar-tools h1 {\n    font-weight: 700 !important;\n    color: #f1f5f9 !important;\n  }\n\n  .nr-dashboard-theme md-sidenav {\n    background: #0f172a !important;\n    border-right: 1px solid #1e293b !important;\n  }\n\n  .nr-dashboard-theme ui-card-panel {\n    background: #111827 !important;\n    border: 1px solid #1f2937 !important;\n    border-radius: 14px !important;\n    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38) !important;\n    overflow: hidden !important;\n  }\n\n  .nr-dashboard-theme ui-card-panel p.nr-dashboard-cardtitle {\n    color: #38bdf8 !important;\n    font-size: 12px !important;\n    font-weight: 700 !important;\n    letter-spacing: 1px !important;\n    padding: 11px 14px 7px 14px !important;\n    margin: 0 !important;\n    border-bottom: 1px solid #1f2937 !important;\n    white-space: nowrap !important;\n    overflow: hidden !important;\n    text-overflow: ellipsis !important;\n  }\n\n  .nr-dashboard-theme .nr-dashboard-template {\n    background: transparent !important;\n    padding: 8px 10px !important;\n    box-sizing: border-box !important;\n  }\n\n  .nr-dashboard-theme .nr-dashboard-template * {\n    box-sizing: border-box;\n  }\n\n  .sc-btn {\n    border: none;\n    border-radius: 9px;\n    color: #fff !important;\n    font-weight: 600;\n    font-size: 11.5px;\n    padding: 9px 6px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: 5px;\n    transition: transform 0.12s ease, filter 0.15s ease;\n    width: 100%;\n    min-width: 0;\n    white-space: nowrap;\n  }\n\n  .sc-btn:hover {\n    filter: brightness(1.14);\n    transform: translateY(-1px);\n  }\n\n  .sc-btn:active {\n    transform: scale(0.97);\n  }\n\n  .sc-blue {\n    background: linear-gradient(135deg, #2563eb, #1d4ed8);\n    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);\n  }\n\n  .sc-red {\n    background: linear-gradient(135deg, #dc2626, #b91c1c);\n    box-shadow: 0 3px 10px rgba(220, 38, 38, 0.28);\n  }\n\n  .sc-slate {\n    background: #334155;\n    border: 1px solid #475569;\n  }\n\n  .sc-amber {\n    background: #451a03;\n    border: 1px solid #b45309;\n    color: #fde68a !important;\n  }\n\n  .sc-green {\n    background: linear-gradient(135deg, #10b981, #059669);\n    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32);\n    padding: 12px 10px;\n    font-size: 12.5px;\n    letter-spacing: 0.5px;\n  }\n\n  .sc-tbl {\n    width: 100%;\n    border-collapse: collapse;\n    font-size: 12px;\n  }\n\n  .sc-tbl th {\n    background: #1e293b;\n    color: #94a3b8;\n    font-weight: 600;\n    padding: 8px 6px;\n    text-transform: uppercase;\n    font-size: 10px;\n    border-bottom: 1px solid #334155;\n  }\n\n  .sc-tbl td {\n    padding: 7px 6px;\n    border-bottom: 1px solid #1f2937;\n    color: #e2e8f0;\n  }\n\n  .tl-box {\n    position: absolute;\n    z-index: 4;\n    background: #090d16;\n    border: 1.5px solid #475569;\n    border-radius: 8px;\n    padding: 4px;\n    display: flex;\n    gap: 4px;\n    align-items: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);\n  }\n\n  .tl-v {\n    flex-direction: column;\n  }\n\n  .tl-h {\n    flex-direction: row;\n  }\n\n  .tl-bulb {\n    width: 13px;\n    height: 13px;\n    border-radius: 50%;\n    transition: all 0.2s ease;\n  }\n\n  .tl-ped {\n    width: 11px;\n    height: 11px;\n    border-radius: 50%;\n    transition: all 0.2s ease;\n  }\n\n  .tl-tag {\n    font-size: 8.5px;\n    font-weight: 700;\n    color: #94a3b8;\n    line-height: 1;\n  }\n</style>",
+        "storeOutMessages": false,
+        "fwdInMessages": false,
+        "resendOnRefresh": false,
+        "templateScope": "global",
+        "className": "",
+        "x": 190,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "st_pro_mqtt_in",
+        "type": "mqtt in",
+        "z": "flow_smart_pro",
+        "name": "Telemetry ESP32",
+        "topic": "smartcity/intersection01/telemetry",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "st_pro_mqtt_cfg",
+        "inputs": 0,
+        "x": 140,
+        "y": 160,
+        "wires": [
+            [
+                "st_pro_json"
+            ]
+        ]
+    },
+    {
+        "id": "st_pro_json",
+        "type": "json",
+        "z": "flow_smart_pro",
+        "name": "Parse JSON",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 320,
+        "y": 160,
+        "wires": [
+            [
+                "st_pro_parse"
+            ]
+        ]
+    },
+    {
+        "id": "st_pro_parse",
+        "type": "function",
+        "z": "flow_smart_pro",
+        "name": "Format Donnees Pro",
+        "func": "const d = msg.payload;\nif (!d || !d.groupLevels) return null;\n\nconst lvlNS = Number(d.groupLevels[0] || 0);\nconst lvlEW = Number(d.groupLevels[1] || 0);\nconst sensNS = d.sensorsActive ? Number(d.sensorsActive[0] || 0) : 0;\nconst sensEW = d.sensorsActive ? Number(d.sensorsActive[1] || 0) : 0;\nconst activeNS = (d.activeGroup === 0);\nconst nextName = (d.nextGroup === 0) ? 'NS' : 'EW';\nconst greenSec = Math.round((d.greenMs || 0) / 1000);\nconst mode = (d.mode || 'auto').toUpperCase();\n\nconst modeMap = {\n  AUTO: { bg: '#059669', txt: '#ecfdf5' },\n  MANUAL: { bg: '#2563eb', txt: '#eff6ff' },\n  EMERGENCY: { bg: '#dc2626', txt: '#fef2f2' }\n};\nconst mStyle = modeMap[mode] || modeMap.AUTO;\n\nconst lvlLabel = ['FLUIDE', 'LEGER', 'DENSE', 'SATURE'];\nconst lvlColor = ['#10b981', '#38bdf8', '#f59e0b', '#ef4444'];\n\nconst peds = d.pedGreenOn || [false, false, false, false];\nconst faults = d.faulty || [false, false, false, false];\nconst rNames = ['Nord', 'Est', 'Sud', 'Ouest'];\nconst bad = rNames.filter((_, i) => faults[i]);\n\nconst temp = (d.temp !== null && d.temp !== undefined) ? Number(d.temp).toFixed(1) : '--';\nconst hum = (d.humidity !== null && d.humidity !== undefined) ? Number(d.humidity).toFixed(0) : '--';\nconst tempNum = (d.temp !== null && d.temp !== undefined) ? Number(d.temp) : 0;\nconst humNum = (d.humidity !== null && d.humidity !== undefined) ? Number(d.humidity) : 0;\nconst co2 = Math.round(400 + (sensNS + sensEW) * 45);\n\nconst view = {\n  payload: {\n    time: new Date().toLocaleTimeString(),\n    mode, modeBg: mStyle.bg, modeTxt: mStyle.txt,\n    greenSec, nextName,\n    activeAxis: activeNS ? 'AXE NORD / SUD' : 'AXE EST / OUEST',\n    nsOn: activeNS, ewOn: !activeNS,\n    nsCol: activeNS ? '#10b981' : '#ef4444',\n    ewCol: activeNS ? '#ef4444' : '#10b981',\n    pedN: peds[0], pedE: peds[1], pedS: peds[2], pedW: peds[3],\n    lvlNS, lvlEW, sensNS, sensEW,\n    nsPct: Math.round((lvlNS / 3) * 100),\n    ewPct: Math.round((lvlEW / 3) * 100),\n    nsLbl: lvlLabel[lvlNS] || 'FLUIDE',\n    ewLbl: lvlLabel[lvlEW] || 'FLUIDE',\n    nsBarCol: lvlColor[lvlNS] || '#10b981',\n    ewBarCol: lvlColor[lvlEW] || '#10b981',\n    nsDots: Array.from({ length: 6 }, (_, i) => i < sensNS),\n    ewDots: Array.from({ length: 6 }, (_, i) => i < sensEW),\n    temp, hum, co2,\n    tempPct: Math.max(4, Math.min(100, Math.round(((tempNum + 10) / 60) * 100))),\n    humPct: Math.max(4, Math.min(100, Math.round(humNum))),\n    co2Pct: Math.max(4, Math.min(100, Math.round(((co2 - 350) / 650) * 100))),\n    co2Col: co2 >= 750 ? '#ef4444' : (co2 >= 550 ? '#f59e0b' : '#10b981'),\n    routes: rNames.map((n, i) => ({ name: n, ok: !faults[i] })),\n    faultTxt: bad.length ? ('Panne : ' + bad.join(', ')) : '12/12 Capteurs operationnels',\n    faultOk: bad.length === 0,\n    envWet: !!d.envWet,\n    wetTxt: d.envWet ? 'Chaussee humide / verglas (+1s jaune)' : 'Chaussee seche (Conditions normales)'\n  }\n};\n\nreturn [\n  view,\n  [ { topic: 'Congestion NS', payload: lvlNS }, { topic: 'Congestion EW', payload: lvlEW } ],\n  [ { topic: 'Temp (C)', payload: tempNum }, { topic: 'Humidite (%)', payload: humNum } ]\n];",
+        "outputs": 3,
+        "x": 520,
+        "y": 160,
+        "wires": [
+            [
+                "st_pro_tpl_map",
+                "st_pro_tpl_kpi"
+            ],
+            [
+                "st_pro_chart_traf"
+            ],
+            [
+                "st_pro_chart_env"
+            ]
+        ]
+    },
+    {
+        "id": "st_pro_tpl_map",
+        "type": "ui_template",
+        "z": "flow_smart_pro",
+        "group": "st_grp_map",
+        "name": "Carte Carrefour Pro",
+        "order": 1,
+        "width": "8",
+        "height": "11",
+        "format": "<div style=\"display:flex; flex-direction:column; gap:8px;\">\n  <!-- En-tete -->\n  <div style=\"display:flex; justify-content:space-between; align-items:center;\">\n    <span style=\"font-size:11px; color:#94a3b8;\"><i class=\"fa fa-clock-o\"></i> Maj : <b style=\"color:#e2e8f0;\">{{msg.payload.time || '--:--:--'}}</b></span>\n    <span style=\"padding:3px 11px; border-radius:20px; font-size:10.5px; font-weight:700; letter-spacing:0.6px;\" ng-style=\"{'background': msg.payload.modeBg || '#334155', 'color': msg.payload.modeTxt || '#fff'}\">MODE : {{msg.payload.mode || 'ATTENTE'}}</span>\n  </div>\n\n  <!-- Croisement -->\n  <div style=\"position:relative; width:100%; height:365px; background:#0b1220; border:1px solid #1e293b; border-radius:12px; overflow:hidden;\">\n\n    <!-- Routes goudronnees en + -->\n    <div style=\"position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); width:90px; background:#1e293b; border-left:2px solid #475569; border-right:2px solid #475569;\"></div>\n    <div style=\"position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); height:90px; background:#1e293b; border-top:2px solid #475569; border-bottom:2px solid #475569;\"></div>\n\n    <!-- Lignes medianes pointillees -->\n    <div style=\"position:absolute; top:0; bottom:0; left:50%; border-left:2px dashed rgba(255,255,255,0.18);\"></div>\n    <div style=\"position:absolute; left:0; right:0; top:50%; border-top:2px dashed rgba(255,255,255,0.18);\"></div>\n\n    <!-- Centre du carrefour -->\n    <div style=\"position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:90px; height:90px; background:#1e293b; z-index:2; display:flex; align-items:center; justify-content:center;\">\n      <div style=\"background:#0b1120; border:2px solid #38bdf8; border-radius:50%; width:76px; height:76px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 0 16px rgba(56,189,248,0.25);\">\n        <div style=\"font-size:8px; color:#94a3b8; letter-spacing:0.5px;\">FEU VERT</div>\n        <div style=\"font-size:18px; font-weight:800; color:#10b981; line-height:1.1;\">{{msg.payload.greenSec || 0}}s</div>\n        <div style=\"font-size:9px; color:#38bdf8; font-weight:600;\">Suiv: {{msg.payload.nextName || '--'}}</div>\n      </div>\n    </div>\n\n    <!-- Passages pietons (Zebras) -->\n    <div style=\"position:absolute; z-index:3; top:calc(50% - 62px); left:calc(50% - 41px); width:82px; height:14px; background:repeating-linear-gradient(90deg, rgba(241,245,249,0.5) 0 6px, transparent 6px 12px);\"></div>\n    <div style=\"position:absolute; z-index:3; top:calc(50% + 48px); left:calc(50% - 41px); width:82px; height:14px; background:repeating-linear-gradient(90deg, rgba(241,245,249,0.5) 0 6px, transparent 6px 12px);\"></div>\n    <div style=\"position:absolute; z-index:3; left:calc(50% - 62px); top:calc(50% - 41px); width:14px; height:82px; background:repeating-linear-gradient(0deg, rgba(241,245,249,0.5) 0 6px, transparent 6px 12px);\"></div>\n    <div style=\"position:absolute; z-index:3; left:calc(50% + 48px); top:calc(50% - 41px); width:14px; height:82px; background:repeating-linear-gradient(0deg, rgba(241,245,249,0.5) 0 6px, transparent 6px 12px);\"></div>\n\n    <!-- Etiquettes des 4 routes -->\n    <div style=\"position:absolute; z-index:3; top:6px; left:50%; transform:translateX(-50%); background:rgba(15,23,42,0.85); padding:2px 8px; border-radius:6px; font-size:9.5px; font-weight:700; color:#e2e8f0;\">NORD (0) ↓</div>\n    <div style=\"position:absolute; z-index:3; bottom:6px; left:50%; transform:translateX(-50%); background:rgba(15,23,42,0.85); padding:2px 8px; border-radius:6px; font-size:9.5px; font-weight:700; color:#e2e8f0;\">SUD (2) ↑</div>\n    <div style=\"position:absolute; z-index:3; left:6px; top:50%; transform:translateY(-50%); background:rgba(15,23,42,0.85); padding:2px 6px; border-radius:6px; font-size:9.5px; font-weight:700; color:#e2e8f0;\">W (3) →</div>\n    <div style=\"position:absolute; z-index:3; right:6px; top:50%; transform:translateY(-50%); background:rgba(15,23,42,0.85); padding:2px 6px; border-radius:6px; font-size:9.5px; font-weight:700; color:#e2e8f0;\">← E (1)</div>\n\n    <!-- ================= ROUTE NORD ================= -->\n    <div class=\"tl-box tl-v\" style=\"top:16px; right:calc(50% + 52px);\">\n      <span class=\"tl-tag\">N</span>\n      <span class=\"tl-bulb\" ng-style=\"{'background': nsR ? '#ef4444' : '#3b1515', 'box-shadow': nsR ? '0 0 10px #ef4444' : 'none'}\"></span>\n      <span class=\"tl-bulb\" ng-style=\"{'background': nsY ? '#f59e0b' : '#3b2c0d', 'box-shadow': nsY ? '0 0 10px #f59e0b' : 'none'}\"></span>\n      <span class=\"tl-bulb\" ng-style=\"{'background': nsG ? '#10b981' : '#0e3324', 'box-shadow': nsG ? '0 0 10px #10b981' : 'none'}\"></span>\n    </div>\n    <div class=\"tl-box tl-v\" style=\"top:24px; left:calc(50% + 52px);\">\n      <span class=\"tl-tag\"><i class=\"fa fa-male\"></i> N</span>\n      <span class=\"tl-ped\" ng-style=\"{'background': !pedN ? '#ef4444' : '#3b1515', 'box-shadow': !pedN ? '0 0 8px #ef4444' : 'none'}\"></span>\n      <span class=\"tl-ped\" ng-style=\"{'background': pedN ? '#10b981' : '#0e3324', 'box-shadow': pedN ? '0 0 8px #10b981' : 'none'}\"></span>\n    </div>\n\n    <!-- ================= ROUTE SUD ================= -->\n    <div class=\"tl-box tl-v\" style=\"bottom:16px; left:calc(50% + 52px);\">\n      <span class=\"tl-tag\">S</span>\n      <span class=\"tl-bulb\" ng-style=\"{'background': nsR ? '#ef4444' : '#3b1515', 'box-shadow': nsR ? '0 0 10px #ef4444' : 'none'}\"></span>\n      <span class=\"tl-bulb\" ng-style=\"{'background': nsY ? '#f59e0b' : '#3b2c0d', 'box-shadow': nsY ? '0 0 10px #f59e0b' : 'none'}\"></span>\n      <span class=\"tl-bulb\" ng-style=\"{'background': nsG ? '#10b981' : '#0e3324', 'box-shadow': nsG ? '0 0 10px #10b981' : 'none'}\"></span>\n    </div>\n    <div class=\"tl-box tl-v\" style=\"bottom:24px; right:calc(50% + 52px);\">\n      <span class=\"tl-tag\"><i class=\"fa fa-male\"></i> S</span>\n      <span class=\"tl-ped\" ng-style=\"{'background': !pedS ? '#ef4444' : '#3b1515', 'box-shadow': !pedS ? '0 0 8px #ef4444' : 'none'}\"></span>\n      <span class=\"tl-ped\" ng-style=\"{'background': pedS ? '#10b981' : '#0e3324', 'box-shadow': pedS ? '0 0 8px #10b981' : 'none'}\"></span>\n    </div>\n\n    <!-- ================= ROUTE EST ================= -->\n    <div class=\"tl-box tl-h\" style=\"bottom:calc(50% + 52px); right:10px;\">\n      <span class=\"tl-tag\">E</span>\n      <span class=\"tl-bulb\" ng-style=\"{'background': ewR ? '#ef4444' : '#3b1515', 'box-shadow': ewR ? '0 0 10px #ef4444' : 'none'}\"></span>\n      <span class=\"tl-bulb\" ng-style=\"{'background': ewY ? '#f59e0b' : '#3b2c0d', 'box-shadow': ewY ? '0 0 10px #f59e0b' : 'none'}\"></span>\n      <span class=\"tl-bulb\" ng-style=\"{'background': ewG ? '#10b981' : '#0e3324', 'box-shadow': ewG ? '0 0 10px #10b981' : 'none'}\"></span>\n    </div>\n    <div class=\"tl-box tl-h\" style=\"top:calc(50% + 52px); right:14px;\">\n      <span class=\"tl-tag\"><i class=\"fa fa-male\"></i> E</span>\n      <span class=\"tl-ped\" ng-style=\"{'background': !pedE ? '#ef4444' : '#3b1515', 'box-shadow': !pedE ? '0 0 8px #ef4444' : 'none'}\"></span>\n      <span class=\"tl-ped\" ng-style=\"{'background': pedE ? '#10b981' : '#0e3324', 'box-shadow': pedE ? '0 0 8px #10b981' : 'none'}\"></span>\n    </div>\n\n    <!-- ================= ROUTE OUEST ================= -->\n    <div class=\"tl-box tl-h\" style=\"top:calc(50% + 52px); left:10px;\">\n      <span class=\"tl-tag\">W</span>\n      <span class=\"tl-bulb\" ng-style=\"{'background': ewR ? '#ef4444' : '#3b1515', 'box-shadow': ewR ? '0 0 10px #ef4444' : 'none'}\"></span>\n      <span class=\"tl-bulb\" ng-style=\"{'background': ewY ? '#f59e0b' : '#3b2c0d', 'box-shadow': ewY ? '0 0 10px #f59e0b' : 'none'}\"></span>\n      <span class=\"tl-bulb\" ng-style=\"{'background': ewG ? '#10b981' : '#0e3324', 'box-shadow': ewG ? '0 0 10px #10b981' : 'none'}\"></span>\n    </div>\n    <div class=\"tl-box tl-h\" style=\"bottom:calc(50% + 52px); left:14px;\">\n      <span class=\"tl-tag\"><i class=\"fa fa-male\"></i> W</span>\n      <span class=\"tl-ped\" ng-style=\"{'background': !pedW ? '#ef4444' : '#3b1515', 'box-shadow': !pedW ? '0 0 8px #ef4444' : 'none'}\"></span>\n      <span class=\"tl-ped\" ng-style=\"{'background': pedW ? '#10b981' : '#0e3324', 'box-shadow': pedW ? '0 0 8px #10b981' : 'none'}\"></span>\n    </div>\n  </div>\n\n  <!-- Barre diagnostic basse -->\n  <div style=\"display:grid; grid-template-columns:1fr 1fr; gap:8px;\">\n    <div style=\"background:#0f172a; border:1px solid #1e293b; border-radius:9px; padding:7px 9px; font-size:10.5px;\" ng-style=\"{'border-left': '3px solid ' + (msg.payload.faultOk !== false ? '#10b981' : '#ef4444')}\">\n      <div style=\"color:#94a3b8; font-size:9px;\">CAPTEURS</div>\n      <div style=\"font-weight:700; margin-top:2px;\" ng-style=\"{'color': msg.payload.faultOk !== false ? '#10b981' : '#ef4444'}\">{{msg.payload.faultTxt || 'En attente...'}}</div>\n    </div>\n    <div style=\"background:#0f172a; border:1px solid #1e293b; border-radius:9px; padding:7px 9px; font-size:10.5px;\" ng-style=\"{'border-left': '3px solid ' + (msg.payload.envWet ? '#f59e0b' : '#10b981')}\">\n      <div style=\"color:#94a3b8; font-size:9px;\">CHAUSSEE</div>\n      <div style=\"font-weight:700; margin-top:2px;\" ng-style=\"{'color': msg.payload.envWet ? '#f59e0b' : '#10b981'}\">{{msg.payload.wetTxt || 'En attente...'}}</div>\n    </div>\n  </div>\n</div>\n\n<script>\n(function(scope) {\n  var prevNsOn = null;\n  var timers = [];\n  var inTransition = false;\n\n  function clearTimers() {\n    while (timers.length) clearTimeout(timers.pop());\n    inTransition = false;\n  }\n\n  function applyStates(ns, ew) {\n    scope.nsR = (ns === 'R' || ns === 'RY');\n    scope.nsY = (ns === 'Y' || ns === 'RY');\n    scope.nsG = (ns === 'G');\n    scope.ewR = (ew === 'R' || ew === 'RY');\n    scope.ewY = (ew === 'Y' || ew === 'RY');\n    scope.ewG = (ew === 'G');\n\n    // Pietons au VERT uniquement quand leur route est au ROUGE et l'axe oppose est au VERT\n    scope.pedN = scope.pedS = (ns === 'R' && ew === 'G');\n    scope.pedE = scope.pedW = (ew === 'R' && ns === 'G');\n  }\n\n  applyStates('R', 'R');\n\n  scope.$watch('msg', function(msg) {\n    if (!msg || !msg.payload || msg.payload.nsOn === undefined) return;\n    var nsOn = !!msg.payload.nsOn;\n\n    if (prevNsOn === null) {\n      applyStates(nsOn ? 'G' : 'R', nsOn ? 'R' : 'G');\n      prevNsOn = nsOn;\n      return;\n    }\n\n    if (nsOn !== prevNsOn) {\n      clearTimers();\n      inTransition = true;\n      var oldIsNs = prevNsOn;\n      prevNsOn = nsOn;\n\n      // 1. Orange sur l'axe qui ferme (tous les pietons au ROUGE)\n      applyStates(oldIsNs ? 'Y' : 'R', oldIsNs ? 'R' : 'Y');\n\n      // 2. Tout Rouge (degagement securite)\n      timers.push(setTimeout(function() {\n        scope.$applyAsync(function() { applyStates('R', 'R'); });\n      }, 1500));\n\n      // 3. Rouge + Orange sur l'axe qui ouvre\n      timers.push(setTimeout(function() {\n        scope.$applyAsync(function() { applyStates(nsOn ? 'RY' : 'R', nsOn ? 'R' : 'RY'); });\n      }, 2200));\n\n      // 4. Vert sur le nouvel axe + Pietons VERT sur la route au Rouge\n      timers.push(setTimeout(function() {\n        inTransition = false;\n        timers = [];\n        scope.$applyAsync(function() { applyStates(nsOn ? 'G' : 'R', nsOn ? 'R' : 'G'); });\n      }, 3200));\n    } else if (!inTransition) {\n      applyStates(nsOn ? 'G' : 'R', nsOn ? 'R' : 'G');\n    }\n  });\n\n  scope.$on('$destroy', clearTimers);\n})(scope);\n</script>",
+        "storeOutMessages": false,
+        "fwdInMessages": false,
+        "resendOnRefresh": false,
+        "templateScope": "local",
+        "className": "",
+        "x": 800,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "st_pro_tpl_kpi",
+        "type": "ui_template",
+        "z": "flow_smart_pro",
+        "group": "st_grp_kpi",
+        "name": "Metriques & Env Pro",
+        "order": 1,
+        "width": "8",
+        "height": "11",
+        "format": "<div style='display:flex; flex-direction:column; height:100%; justify-content:space-between; gap:12px;'>\n  <div style='display:grid; grid-template-columns:1fr 1fr; gap:10px;'>\n    <div style='background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:12px;'>\n      <div style='display:flex; justify-content:space-between; align-items:center;'>\n        <span style='font-size:11px; color:#94a3b8; font-weight:700;'>CONGESTION NS</span>\n        <span style='font-size:10px; font-weight:700; padding:2px 7px; border-radius:10px; background:rgba(255,255,255,0.06);' ng-style=\"{'color': msg.payload.nsBarCol || '#10b981'}\">{{msg.payload.nsLbl || 'FLUIDE'}}</span>\n      </div>\n      <div style='margin:8px 0 4px 0; display:flex; align-items:baseline; gap:4px;'>\n        <span style='font-size:30px; font-weight:800; color:#f8fafc;'>{{msg.payload.lvlNS || 0}}</span>\n        <span style='font-size:13px; color:#64748b;'>/ 3</span>\n      </div>\n      <div style='height:7px; background:#1e293b; border-radius:6px; overflow:hidden; margin-bottom:10px;'>\n        <div style='height:100%; border-radius:6px; transition:width 0.4s ease;' ng-style=\"{'width': (msg.payload.nsPct || 0) + '%', 'background': msg.payload.nsBarCol || '#10b981'}\"></div>\n      </div>\n      <div style='display:flex; justify-content:space-between; align-items:center;'>\n        <span style='font-size:10px; color:#94a3b8;'>Capteurs : <b style='color:#e2e8f0;'>{{msg.payload.sensNS || 0}}/6</b></span>\n        <div style='display:flex; gap:4px;'>\n          <span ng-repeat='on in msg.payload.nsDots track by $index' style='width:8px; height:8px; border-radius:50%;' ng-style=\"{'background': on ? '#38bdf8' : '#334155'}\"></span>\n        </div>\n      </div>\n    </div>\n\n    <div style='background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:12px;'>\n      <div style='display:flex; justify-content:space-between; align-items:center;'>\n        <span style='font-size:11px; color:#94a3b8; font-weight:700;'>CONGESTION EW</span>\n        <span style='font-size:10px; font-weight:700; padding:2px 7px; border-radius:10px; background:rgba(255,255,255,0.06);' ng-style=\"{'color': msg.payload.ewBarCol || '#10b981'}\">{{msg.payload.ewLbl || 'FLUIDE'}}</span>\n      </div>\n      <div style='margin:8px 0 4px 0; display:flex; align-items:baseline; gap:4px;'>\n        <span style='font-size:30px; font-weight:800; color:#f8fafc;'>{{msg.payload.lvlEW || 0}}</span>\n        <span style='font-size:13px; color:#64748b;'>/ 3</span>\n      </div>\n      <div style='height:7px; background:#1e293b; border-radius:6px; overflow:hidden; margin-bottom:10px;'>\n        <div style='height:100%; border-radius:6px; transition:width 0.4s ease;' ng-style=\"{'width': (msg.payload.ewPct || 0) + '%', 'background': msg.payload.ewBarCol || '#10b981'}\"></div>\n      </div>\n      <div style='display:flex; justify-content:space-between; align-items:center;'>\n        <span style='font-size:10px; color:#94a3b8;'>Capteurs : <b style='color:#e2e8f0;'>{{msg.payload.sensEW || 0}}/6</b></span>\n        <div style='display:flex; gap:4px;'>\n          <span ng-repeat='on in msg.payload.ewDots track by $index' style='width:8px; height:8px; border-radius:50%;' ng-style=\"{'background': on ? '#f59e0b' : '#334155'}\"></span>\n        </div>\n      </div>\n    </div>\n  </div>\n\n  <div style='display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;'>\n    <div style='background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:12px; text-align:center;'>\n      <div style='font-size:10px; color:#94a3b8; font-weight:700;'><i class='fa fa-thermometer-half' style='color:#f97316;'></i> TEMPERATURE</div>\n      <div style='font-size:24px; font-weight:800; color:#f8fafc; margin:10px 0 6px;'>{{msg.payload.temp || '--'}}<span style='font-size:12px; color:#94a3b8;'> °C</span></div>\n      <div style='height:5px; background:#1e293b; border-radius:4px; overflow:hidden;'>\n        <div style='height:100%; background:#f97316;' ng-style=\"{'width': (msg.payload.tempPct || 10) + '%'}\"></div>\n      </div>\n    </div>\n    <div style='background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:12px; text-align:center;'>\n      <div style='font-size:10px; color:#94a3b8; font-weight:700;'><i class='fa fa-tint' style='color:#38bdf8;'></i> HUMIDITE</div>\n      <div style='font-size:24px; font-weight:800; color:#f8fafc; margin:10px 0 6px;'>{{msg.payload.hum || '--'}}<span style='font-size:12px; color:#94a3b8;'> %</span></div>\n      <div style='height:5px; background:#1e293b; border-radius:4px; overflow:hidden;'>\n        <div style='height:100%; background:#38bdf8;' ng-style=\"{'width': (msg.payload.humPct || 10) + '%'}\"></div>\n      </div>\n    </div>\n    <div style='background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:12px; text-align:center;'>\n      <div style='font-size:10px; color:#94a3b8; font-weight:700;'><i class='fa fa-cloud' style='color:#10b981;'></i> CO2 ESTIME</div>\n      <div style='font-size:24px; font-weight:800; color:#f8fafc; margin:10px 0 6px;'>{{msg.payload.co2 || '--'}}<span style='font-size:11px; color:#94a3b8;'> ppm</span></div>\n      <div style='height:5px; background:#1e293b; border-radius:4px; overflow:hidden;'>\n        <div style='height:100%;' ng-style=\"{'width': (msg.payload.co2Pct || 10) + '%', 'background': msg.payload.co2Col || '#10b981'}\"></div>\n      </div>\n    </div>\n  </div>\n\n  <div style='background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:12px; flex:1; display:flex; flex-direction:column; justify-content:space-between;'>\n    <div style='font-size:11px; color:#94a3b8; font-weight:700; letter-spacing:0.6px;'>SANTE DES CAPTEURS HC-SR04 PAR ROUTE</div>\n    <div style='display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin:10px 0;'>\n      <div ng-repeat='r in msg.payload.routes' style='background:#111827; border:1px solid #1f2937; border-radius:8px; padding:8px 4px; text-align:center;'>\n        <div style='font-size:10px; color:#94a3b8;'>{{r.name}}</div>\n        <div style='font-size:12px; font-weight:700; margin-top:4px;' ng-style=\"{'color': r.ok ? '#10b981' : '#ef4444'}\">{{r.ok ? '● OK' : '▲ PANNE'}}</div>\n      </div>\n    </div>\n    <div style='display:flex; justify-content:space-between; font-size:11px; color:#94a3b8; border-top:1px solid #1e293b; padding-top:8px;'>\n      <span>Axe actif : <b style='color:#10b981;'>{{msg.payload.activeAxis || '--'}}</b></span>\n      <span>Cycle vert : <b style='color:#f8fafc;'>{{msg.payload.greenSec || 0}} s</b></span>\n    </div>\n  </div>\n</div>",
+        "storeOutMessages": false,
+        "fwdInMessages": false,
+        "x": 800,
+        "y": 150,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "st_pro_tpl_cmd",
+        "type": "ui_template",
+        "z": "flow_smart_pro",
+        "group": "st_grp_cmd",
+        "name": "Centre de Commandes (11 Boutons)",
+        "order": 1,
+        "width": "8",
+        "height": "11",
+        "format": "<div style='display:flex; flex-direction:column; height:100%; justify-content:space-between; gap:10px;'>\n  <div style='background:#0f172a; border:1px solid #1e293b; border-radius:11px; padding:10px;'>\n    <div style='font-size:10px; font-weight:700; color:#60a5fa; letter-spacing:0.8px; margin-bottom:8px;'>MODE MANUEL • PRIORITE 1</div>\n    <div style='display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:7px;'>\n      <button class='sc-btn sc-blue' ng-click=\"fire('M0')\"><i class='fa fa-arrow-up'></i> Nord (M0)</button>\n      <button class='sc-btn sc-blue' ng-click=\"fire('M1')\"><i class='fa fa-arrow-right'></i> Est (M1)</button>\n      <button class='sc-btn sc-blue' ng-click=\"fire('M2')\"><i class='fa fa-arrow-down'></i> Sud (M2)</button>\n      <button class='sc-btn sc-blue' ng-click=\"fire('M3')\"><i class='fa fa-arrow-left'></i> Ouest (M3)</button>\n    </div>\n    <button class='sc-btn sc-slate' ng-click=\"fire('M-')\"><i class='fa fa-stop-circle'></i> Stop Manuel (M-)</button>\n  </div>\n\n  <div style='background:#0f172a; border:1px solid #1e293b; border-radius:11px; padding:10px;'>\n    <div style='font-size:10px; font-weight:700; color:#f87171; letter-spacing:0.8px; margin-bottom:8px;'>MODE URGENCE • PRIORITE 2</div>\n    <div style='display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:7px;'>\n      <button class='sc-btn sc-red' ng-click=\"fire('E0')\"><i class='fa fa-ambulance'></i> Nord (E0)</button>\n      <button class='sc-btn sc-red' ng-click=\"fire('E1')\"><i class='fa fa-ambulance'></i> Est (E1)</button>\n      <button class='sc-btn sc-red' ng-click=\"fire('E2')\"><i class='fa fa-ambulance'></i> Sud (E2)</button>\n      <button class='sc-btn sc-red' ng-click=\"fire('E3')\"><i class='fa fa-ambulance'></i> Ouest (E3)</button>\n    </div>\n    <button class='sc-btn sc-amber' ng-click=\"fire('E-')\"><i class='fa fa-stop-circle'></i> Stop Urgence (E-)</button>\n  </div>\n\n  <div>\n    <button class='sc-btn sc-green' ng-click=\"fire('A')\"><i class='fa fa-refresh'></i> MODE AUTOMATIQUE (A)</button>\n  </div>\n\n  <div style='background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:9px 12px; display:flex; justify-content:space-between; align-items:center;'>\n    <span style='font-size:11px; color:#94a3b8;'>Derniere commande :</span>\n    <span style='font-size:12px; font-weight:700; color:#38bdf8;'>{{lastCmd}} <span style='color:#64748b; font-weight:400;'>({{lastTime}})</span></span>\n  </div>\n</div>\n<script>\n(function(scope) {\n  scope.lastCmd = 'Aucune';\n  scope.lastTime = '--:--:--';\n  scope.fire = function(cmd) {\n    scope.lastCmd = cmd;\n    scope.lastTime = new Date().toLocaleTimeString();\n    scope.send({ payload: cmd });\n  };\n})(scope);\n</script>",
+        "storeOutMessages": false,
+        "fwdInMessages": false,
+        "x": 200,
+        "y": 320,
+        "wires": [
+            [
+                "st_pro_mqtt_out",
+                "st_pro_cmd_fb"
+            ]
+        ]
+    },
+    {
+        "id": "st_pro_mqtt_out",
+        "type": "mqtt out",
+        "z": "flow_smart_pro",
+        "name": "Commande ESP32",
+        "topic": "smartcity/intersection01/cmd",
+        "qos": "0",
+        "retain": "false",
+        "broker": "st_pro_mqtt_cfg",
+        "x": 510,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "st_pro_cmd_fb",
+        "type": "function",
+        "z": "flow_smart_pro",
+        "name": "Toast Notification",
+        "func": "return { topic: 'Commande MQTT envoyee', payload: 'Code : ' + msg.payload + ' (' + new Date().toLocaleTimeString() + ')' };",
+        "outputs": 1,
+        "x": 510,
+        "y": 360,
+        "wires": [
+            [
+                "st_pro_toast"
+            ]
+        ]
+    },
+    {
+        "id": "st_pro_toast",
+        "type": "ui_toast",
+        "z": "flow_smart_pro",
+        "position": "top right",
+        "displayTime": "3",
+        "highlight": "#38bdf8",
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "name": "Popup Confirmation",
+        "x": 760,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "st_pro_chart_traf",
+        "type": "ui_chart",
+        "z": "flow_smart_pro",
+        "name": "Courbe Congestion",
+        "group": "st_grp_c1",
+        "order": 1,
+        "width": "12",
+        "height": "5",
+        "label": "",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "step",
+        "nodata": "En attente des donnees Wokwi...",
+        "ymin": "0",
+        "ymax": "3",
+        "removeOlder": "15",
+        "removeOlderUnit": "60",
+        "colors": [
+            "#38bdf8",
+            "#f59e0b"
+        ],
+        "outputs": 1,
+        "x": 800,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "st_pro_chart_env",
+        "type": "ui_chart",
+        "z": "flow_smart_pro",
+        "name": "Courbe Meteo",
+        "group": "st_grp_c2",
+        "order": 1,
+        "width": "12",
+        "height": "5",
+        "label": "",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "En attente du DHT22...",
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": "15",
+        "removeOlderUnit": "60",
+        "colors": [
+            "#f97316",
+            "#38bdf8"
+        ],
+        "outputs": 1,
+        "x": 790,
+        "y": 250,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "st_pro_btn_refresh",
+        "type": "ui_button",
+        "z": "flow_smart_pro",
+        "name": "Actualiser MySQL",
+        "group": "st_grp_db1",
+        "order": 1,
+        "width": "4",
+        "height": "1",
+        "label": "Actualiser MySQL",
+        "color": "#ffffff",
+        "bgcolor": "#0284c7",
+        "icon": "fa-database",
+        "payload": "refresh",
+        "payloadType": "str",
+        "x": 150,
+        "y": 460,
+        "wires": [
+            [
+                "st_pro_sql_traf",
+                "st_pro_sql_logs"
+            ]
+        ]
+    },
+    {
+        "id": "st_pro_inj_db",
+        "type": "inject",
+        "z": "flow_smart_pro",
+        "name": "Auto-refresh 15s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "15",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 520,
+        "wires": [
+            [
+                "st_pro_sql_traf",
+                "st_pro_sql_logs"
+            ]
+        ]
+    },
+    {
+        "id": "st_pro_sql_traf",
+        "type": "function",
+        "z": "flow_smart_pro",
+        "name": "SQL traffic_history",
+        "func": "msg.topic = \"SELECT id, DATE_FORMAT(created_at, '%H:%i:%s') AS heure, level_ns, level_ew, active_group, mode, temperature, humidity, pollution_ppm FROM traffic_history ORDER BY id DESC LIMIT 10;\";\nreturn msg;",
+        "outputs": 1,
+        "x": 410,
+        "y": 460,
+        "wires": [
+            [
+                "st_pro_mysql_traf"
+            ]
+        ]
+    },
+    {
+        "id": "st_pro_mysql_traf",
+        "type": "mysql",
+        "z": "flow_smart_pro",
+        "mydb": "st_pro_mysql_cfg",
+        "name": "Lecture Trafic",
+        "x": 620,
+        "y": 460,
+        "wires": [
+            [
+                "st_pro_tpl_traf"
+            ]
+        ]
+    },
+    {
+        "id": "st_pro_tpl_traf",
+        "type": "ui_template",
+        "z": "flow_smart_pro",
+        "group": "st_grp_db1",
+        "name": "Tableau Trafic Pro",
+        "order": 2,
+        "width": "12",
+        "height": "6",
+        "format": "<table class='sc-tbl' style='text-align:center;'>\n  <thead>\n    <tr><th>ID</th><th>Heure</th><th>NS</th><th>EW</th><th>Actif</th><th>Mode</th><th>Temp</th><th>Hum</th><th>CO2</th></tr>\n  </thead>\n  <tbody>\n    <tr ng-repeat='r in msg.payload'>\n      <td style='color:#64748b;'>#{{r.id}}</td>\n      <td>{{r.heure}}</td>\n      <td><b>{{r.level_ns}}</b></td>\n      <td><b>{{r.level_ew}}</b></td>\n      <td><span style='padding:2px 7px; border-radius:6px; font-weight:700; font-size:10px; background:rgba(16,185,129,0.16); color:#10b981;'>{{r.active_group}}</span></td>\n      <td>{{r.mode}}</td>\n      <td>{{r.temperature}}°C</td>\n      <td>{{r.humidity}}%</td>\n      <td>{{r.pollution_ppm}}</td>\n    </tr>\n  </tbody>\n</table>",
+        "storeOutMessages": false,
+        "fwdInMessages": false,
+        "x": 830,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "st_pro_sql_logs",
+        "type": "function",
+        "z": "flow_smart_pro",
+        "name": "SQL decision_logs",
+        "func": "msg.topic = \"SELECT id, DATE_FORMAT(created_at, '%H:%i:%s') AS heure, event_type, IFNULL(command_sent, '-') AS cmd, reason FROM decision_logs ORDER BY id DESC LIMIT 10;\";\nreturn msg;",
+        "outputs": 1,
+        "x": 410,
+        "y": 520,
+        "wires": [
+            [
+                "st_pro_mysql_logs"
+            ]
+        ]
+    },
+    {
+        "id": "st_pro_mysql_logs",
+        "type": "mysql",
+        "z": "flow_smart_pro",
+        "mydb": "st_pro_mysql_cfg",
+        "name": "Lecture Decisions",
+        "x": 630,
+        "y": 520,
+        "wires": [
+            [
+                "st_pro_tpl_logs"
+            ]
+        ]
+    },
+    {
+        "id": "st_pro_tpl_logs",
+        "type": "ui_template",
+        "z": "flow_smart_pro",
+        "group": "st_grp_db2",
+        "name": "Tableau Decisions Pro",
+        "order": 1,
+        "width": "12",
+        "height": "7",
+        "format": "<table class='sc-tbl' style='text-align:left;'>\n  <thead>\n    <tr><th>ID</th><th>Heure</th><th>Type</th><th>Cmd</th><th>Details</th></tr>\n  </thead>\n  <tbody>\n    <tr ng-repeat='r in msg.payload'>\n      <td style='color:#64748b;'>#{{r.id}}</td>\n      <td>{{r.heure}}</td>\n      <td><span style='padding:2px 7px; border-radius:6px; font-weight:700; font-size:10px;' ng-style=\"{'background': r.event_type==='ALERT' ? 'rgba(245,158,11,0.18)' : 'rgba(56,189,248,0.18)', 'color': r.event_type==='ALERT' ? '#f59e0b' : '#38bdf8'}\">{{r.event_type}}</span></td>\n      <td><b>{{r.cmd}}</b></td>\n      <td>{{r.reason}}</td>\n    </tr>\n  </tbody>\n</table>",
+        "storeOutMessages": false,
+        "fwdInMessages": false,
+        "x": 840,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    }
+]
